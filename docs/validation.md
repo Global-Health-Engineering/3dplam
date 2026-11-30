@@ -8,12 +8,12 @@ in this validation.
 ## Test scope
 
 Water was collected from 8 sample sites, listed in
-[`../data/README.md`](../data/README.md). Each sample was filtered 3 times
+[`../data/derived/README.md`](../data/derived/README.md). Each sample was filtered 3 times
 through each of 3 manifolds (a 3DPLAM printed in rPET, a 3DPLAM printed in
 ABS, and the steel Millipore reference). This gives 8 sites × 3 manifolds
 × 3 filtrations = 72 filtrations, recorded in
-[`../data/ecoli-quantification.csv`](../data/ecoli-quantification.csv).
-[`../data/ecoli-summary.csv`](../data/ecoli-summary.csv) summarises them per
+[`../data/derived/ecoli-quantification.csv`](../data/derived/ecoli-quantification.csv).
+[`../data/derived/ecoli-summary.csv`](../data/derived/ecoli-summary.csv) summarises them per
 manifold/site (24 rows: 8 sites × 3 manifolds). All samples were collected
 on 31 May 2026. Sites 1–4 were filtered on 1 June and sites 5–8 on 2 June.
 
@@ -84,7 +84,7 @@ To recompute both counts directly from the data, run:
 ```bash
 python3 -c "
 import csv
-rows = [r for r in csv.DictReader(open('data/ecoli-summary.csv')) if r['is_reference'] == 'no']
+rows = [r for r in csv.DictReader(open('data/derived/ecoli-summary.csv')) if r['is_reference'] == 'no']
 print('accepted', sum(1 for r in rows if r['acceptable_within_5pct'] == 'yes'), 'of', len(rows))
 print('raw match', sum(1 for r in rows if r['matches_reference'] == 'yes'), 'of', len(rows))
 "
@@ -92,16 +92,16 @@ print('raw match', sum(1 for r in rows if r['matches_reference'] == 'yes'), 'of'
 
 The script prints `accepted 15 of 16` and `raw match 12 of 16`. The
 underlying columns are `acceptable_within_5pct` and `matches_reference` in
-[`../data/ecoli-summary.csv`](../data/ecoli-summary.csv). The only
+[`../data/derived/ecoli-summary.csv`](../data/derived/ecoli-summary.csv). The only
 comparison that fails even with the tolerance applied is sample 7, rPET
 (the last row of the table above). Sample 7 is the spiked positive control
 and is not a field sample (see the notes in
-[`../data/README.md`](../data/README.md)).
+[`../data/derived/README.md`](../data/derived/README.md)).
 
 ## Watertightness
 
 Three prototypes were tested for leakage, with results in
-[`../data/watertightness.csv`](../data/watertightness.csv). An rPET base
+[`../data/derived/watertightness.csv`](../data/derived/watertightness.csv). An rPET base
 with a Millipore funnel (taped joint) leaked at the funnel–base connection
 after ~5 minutes. An ABS base with an ABS funnel (also taped) and a 2GLAM
 comparison unit both showed no leakage over 2.5 hours. The clamped-membrane
@@ -120,13 +120,13 @@ exposure. Across all 5 materials, the printed funnel survived 25 cycles of
 alcohol-wipe decontamination with no structural damage or leakage. The
 100 mL PVC syringe survived all 72 filtrations of this validation without
 damage or leakage. Both fatigue results are in
-[`../data/mechanical-fatigue.csv`](../data/mechanical-fatigue.csv).
+[`../data/derived/mechanical-fatigue.csv`](../data/derived/mechanical-fatigue.csv).
 
 ## Limitations
 
 - **Particle-laden samples behave differently.** Samples 5 and 7 both
   needed non-standard handling (partial filtration and a spiked positive
-  control, respectively; see [`../data/README.md`](../data/README.md)).
+  control, respectively; see [`../data/derived/README.md`](../data/derived/README.md)).
   Both samples are involved in the disagreements above.
 - **The two 3D-printed manifolds were not printed identically.** The ABS
   manifold used a fully 3D-printed funnel. The rPET manifold used a

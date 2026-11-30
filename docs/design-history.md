@@ -36,7 +36,7 @@ performed with base V1.2. Its funnel joint was sealed with electrical tape
 instead of the clamped-membrane seal described in
 [`assembly.md`](assembly.md). The tape was applied in two layers, per the
 watertightness testing notes (see
-[`../data/watertightness.csv`](../data/watertightness.csv)).
+[`../data/derived/watertightness.csv`](../data/derived/watertightness.csv)).
 
 The published base is V1.3. It replaces the taped joint with the
 clamped-membrane seal, and adds a bottom brim, three legs, and four

@@ -44,8 +44,8 @@ function parseCsv(path) {
   return rows.map((r) => Object.fromEntries(head.map((h, i) => [h, r[i]])));
 }
 
-const quant = parseCsv('../../../data/ecoli-quantification.csv');
-const summary = parseCsv('../../../data/ecoli-summary.csv');
+const quant = parseCsv('../../../data/derived/ecoli-quantification.csv');
+const summary = parseCsv('../../../data/derived/ecoli-summary.csv');
 const manifoldName = { ft1: '3DPLAM (rPET)', ft2: '3DPLAM (ABS)', ft3: 'Millipore EZ-Fit' };
 const sampleNos = [...new Set(summary.map((r) => r.sample_no))].sort((a, b) => +a - +b);
 const tableRows = sampleNos.flatMap((no) =>

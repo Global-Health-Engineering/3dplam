@@ -50,8 +50,8 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from tools.risk import BANDS, THRESHOLDS  # noqa: E402
 
 DEFAULT_OUT = "site/public/figures/validation.svg"
-QUANTIFICATION_CSV = "data/ecoli-quantification.csv"
-SUMMARY_CSV = "data/ecoli-summary.csv"
+QUANTIFICATION_CSV = "data/derived/ecoli-quantification.csv"
+SUMMARY_CSV = "data/derived/ecoli-summary.csv"
 
 # Character-for-character the `--sans` stack in site/src/styles/global.css,
 # so the figure's labels are set in the same face as the page's body copy
@@ -156,7 +156,7 @@ FIG_W, FIG_H = 10.5, 9.0
 
 # Sample 5's filtration stalled partway through and sample 7 is a spiked
 # positive control, not a field sample, both need a flag on the figure
-# itself (data/README.md carries the full explanation).
+# itself (data/derived/README.md carries the full explanation).
 NOTES = {"5": "†", "7": "‡"}
 FOOTNOTE = (
     "† sample 5: filtration stalled at roughly the 20 mL mark of the "
@@ -190,7 +190,7 @@ def short_site(site):
 
     The names arrive already in English. This function used to also hold
     a German-to-English lookup, which is gone: the translation now happens
-    once, in tools/tidy_data.py, so the CSVs, the codebook, data/README.md
+    once, in tools/tidy_data.py, so the CSVs, the codebook, data/derived/README.md
     and this figure all read the same name for a site.
 
     The wrap width and the line cap are tied to FS_XTICK: eight labels

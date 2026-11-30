@@ -35,7 +35,7 @@ This work is certified by the Open Source Hardware Association.
 | Print time           | ≈ 100 min                                                                                  |
 | Reference instrument | Millipore EZ-Fit™ stainless-steel manifold (≈ $2,460)                                      |
 | Validation           | 8 sites × 3 manifolds × 3 replicates = 72 filtrations, 16 printed-vs-reference comparisons |
-| Headline result      | **15 of 16** classifications accepted within the 5 % WHO boundary-tolerance rule; **12 of 16** match exactly with no tolerance applied |
+| Headline result      | **15 of 16** classifications accepted within the 5 % boundary-tolerance rule; **12 of 16** match exactly with no tolerance applied |
 | Sustainable route    | Funnel and filter support printable in rPET from recycled bottles                          |
 
 ## Quick start
@@ -65,10 +65,12 @@ docs/                  CC BY 4.0: how to print, build, run and interpret it
 ├── operation.md       The E. coli filtration protocol
 ├── validation.md      What was tested and the headline result
 ├── rpet.md            Bottle-to-filament, with upstream credit
-├── design-history.md  Version history predating this repository
-└── thesis.pdf         The BSc thesis this release is drawn from
+└── design-history.md  Version history predating this repository
 
-data/                  CC BY 4.0: the tidied functional and material test data
+data/                  CC BY 4.0: functional and material test data
+├── raw/               The test records as handed over, kept unchanged
+├── derived/           Tidy CSVs generated from raw/ by tools/tidy_data.py
+└── metadata/          Codebook describing every derived CSV
 tools/                 Scripts that regenerate every figure and gate CI
 site/                  This repository's GitHub Pages site (Astro)
 CITATION.cff           Machine-readable citation metadata

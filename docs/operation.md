@@ -2,8 +2,9 @@
 
 This page gives the complete *E. coli* membrane-filtration protocol used for
 the validation reported in [`validation.md`](validation.md). The protocol
-comes from our lab documentation (`Functional Testing/E. coli Quantification_README.txt`
-in the project handover; reproduced in the thesis, Appendix B). It assumes
+comes from our lab documentation
+([`../data/raw/functional-testing/README.md`](../data/raw/functional-testing/README.md)).
+It assumes
 the manifold is already built, so read [`assembly.md`](assembly.md) first.
 
 ## Consumables
@@ -56,4 +57,4 @@ Two of the eight validation samples needed special handling. Sample 5
 stalled at roughly the 20 mL mark of step 8 (~80 mL actually pulled
 through). Sample 7 is a positive control (1,250 mL of tap water spiked with
 25 mL of a faecal suspension) and not a field sample. Both notes carry
-through unchanged into [`data/README.md`](../data/README.md).
+through unchanged into [`data/derived/README.md`](../data/derived/README.md).

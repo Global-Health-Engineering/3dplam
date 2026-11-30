@@ -42,10 +42,10 @@ results, and the source CSVs hold the full per-specimen notes.
 | **ABS** | No critical damage: all parts still fit | No structural damage; visible whitening vs. an unexposed part | No critical damage; no UV discolouration | No damage or leakage | **Recommended**: needs an enclosed printer |
 | ASA | No critical damage: all parts still fit | No structural damage; visible whitening vs. an unexposed part | No critical damage; no UV discolouration; brim bent | No damage or leakage | Equivalent to ABS; less widely available |
 
-Source data: [`../data/heat-resistance.csv`](../data/heat-resistance.csv),
-[`../data/uv-resistance.csv`](../data/uv-resistance.csv),
-[`../data/environmental-exposure.csv`](../data/environmental-exposure.csv),
-[`../data/mechanical-fatigue.csv`](../data/mechanical-fatigue.csv). The
+Source data: [`../data/derived/heat-resistance.csv`](../data/derived/heat-resistance.csv),
+[`../data/derived/uv-resistance.csv`](../data/derived/uv-resistance.csv),
+[`../data/derived/environmental-exposure.csv`](../data/derived/environmental-exposure.csv),
+[`../data/derived/mechanical-fatigue.csv`](../data/derived/mechanical-fatigue.csv). The
 Verdict column matches the materials table in
 [`../hardware/print-profiles/README.md`](../hardware/print-profiles/README.md).
 

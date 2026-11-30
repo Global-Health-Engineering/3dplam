@@ -1,13 +1,11 @@
+import os
+
 import pytest
 from tools.tidy_data import read_handover_csv, tidy_ecoli
 
-SRC = ("../2026-bsc-thesis-mgabri/data/raw_data/tables (csv)/"
-       "Functional Testing/E. coli Quantification and Risk Classification.csv")
-
-import os
-pytestmark = pytest.mark.skipif(
-    not os.path.exists(SRC),
-    reason="handover source directory not available (e.g. in CI)")
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+SRC = os.path.join(ROOT, "data", "raw", "functional-testing",
+                   "e-coli-quantification-and-risk-classification.csv")
 
 
 def test_reader_strips_bom_from_first_header():
@@ -51,3 +49,14 @@ def test_headline_counts_are_reproduced():
     assert len(tested) == 16
     assert sum(1 for r in tested if r["matches_reference"] == "yes") == 12
     assert sum(1 for r in tested if r["acceptable_within_5pct"] == "yes") == 15
+
+
+def test_weather_is_one_row_per_day_with_warning():
+    from tools.tidy_data import tidy_weather
+    rows = tidy_weather(os.path.join(
+        ROOT, "data", "raw", "material-testing",
+        "overall-environmental-resistance-weather-data.csv"))
+    assert len(rows) == 14
+    assert rows[0]["date"] == "2026-05-02"
+    assert rows[-1]["date"] == "2026-05-15"
+    assert rows[10]["weather_warning"].startswith("Frost")

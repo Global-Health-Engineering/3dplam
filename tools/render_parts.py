@@ -64,9 +64,9 @@ ASSEMBLY_STL = os.path.join(ROOT, "hardware", "assembly", "assembly.stl")
 COLOR_BASE = (0.42, 0.42, 0.39, 1.0)            # the base (dark grey)
 COLOR_FILTER_SUPPORT = (0.62, 0.62, 0.60, 1.0)  # the filter support (light grey)
 COLOR_FUNNEL = (0.56, 0.43, 0.16, 1.0)          # the funnel (yellow ochre)
-# The membrane has no CAD file and is not a printed part; it keeps the
-# thesis figure's red (desaturated to terracotta) so it reads as the
-# consumable passing through the joint, distinct from all three prints.
+# The membrane has no CAD file and is not a printed part; it is drawn in
+# a muted terracotta so it reads as the consumable passing through the
+# joint, distinct from all three prints.
 COLOR_MEMBRANE = (0.60, 0.18, 0.13, 1.0)        # the membrane (muted terracotta)
 
 # Part name (as set by load_assembly_bodies) -> colour, so a multi-body

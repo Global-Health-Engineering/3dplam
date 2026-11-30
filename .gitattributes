@@ -1,0 +1,2 @@
+# raw handover tables are kept byte for byte as received
+data/raw/** -text

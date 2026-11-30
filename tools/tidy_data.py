@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """Convert the handover spreadsheets into tidy, documented CSVs.
 
+The handover spreadsheets are kept unchanged in data/raw/, so the published
+CSVs in data/derived/ can be regenerated from this repository alone.
+
 Handover files are semicolon-delimited with a UTF-8 BOM. The E. coli file is
 in wide format with one block of five columns per sample site, plus a
 derived summary row that is not data.
@@ -21,17 +24,19 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from tools.risk import geometric_mean, classify, is_acceptable  # noqa: E402
 
-HANDOVER = "../2026-bsc-thesis-mgabri/data/raw_data/tables (csv)"
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+HANDOVER = os.path.join(ROOT, "data", "raw")
+DERIVED = os.path.join(ROOT, "data", "derived")
 
-# Sample-site descriptions, from the handover README's "Sample List"
-# (data/raw_data/tables (csv)/Functional Testing/
-# E. coli Quantification_README.txt). Keys are the sample numbers used as
-# column-name prefixes in the source spreadsheet (e.g. "1_Platzspitz_a").
+# Sample-site descriptions, from the sample list in
+# data/raw/functional-testing/README.md. Keys
+# are the sample numbers used as column-name prefixes in the source
+# spreadsheet (e.g. "1_Platzspitz_a").
 #
 # These are given in English. The handover names four sites with German
 # descriptive words; those are translated here, at the one point where the
 # published CSVs are generated, so that every artifact downstream
-# (the CSVs, data/README.md, the codebook and the validation figure) carries
+# (the CSVs, data/derived/README.md, the codebook and the validation figure) carries
 # one name per site and no translation layer of its own. The figure used
 # to hold a second, private mapping to do this at plot time; it does not
 # any more.
@@ -231,6 +236,46 @@ def tidy_ecoli(path):
     return measurements, summary
 
 
+# The weather record is a transposed table: one row per variable and one
+# column per day, in two blocks of seven days, each block starting with a
+# "Date" row. It is turned into one row per day. The "Weather Icon" row
+# only says "Picture" and is dropped. Dates are written as ISO dates.
+WEATHER_COLUMNS = {
+    "Weather Condition": "weather_condition",
+    "Max. Temperature [°C]": "temp_max_c",
+    "Min. Temperature [°C]": "temp_min_c",
+    "Daily Sunshine Duration [h/d]": "sunshine_h_per_day",
+    "Solar Irradiance [W/m^2]": "solar_irradiance_w_m2",
+    "Rainfall Duration [h]": "rainfall_duration_h",
+    "Daily Rainfall [mm]": "rainfall_mm",
+    "Humidity [%]": "humidity_pct",
+    "Weather Warning": "weather_warning",
+}
+
+
+def tidy_weather(path):
+    """Return one row per day from the transposed weather record."""
+    with open(path, encoding="utf-8-sig", newline="") as f:
+        rows = [r for r in csv.reader(f, delimiter=";")
+                if any(c.strip() for c in r)]
+    days, block = [], None
+    for row in rows:
+        label, cells = row[0].strip(), [c.strip() for c in row[1:]]
+        if label == "Date":
+            block = []
+            for cell in cells:
+                if not cell:
+                    continue
+                d, m, y = cell.split(".")
+                block.append({"date": f"{y}-{m}-{d}"})
+            days.extend(block)
+        elif label in WEATHER_COLUMNS:
+            for day, cell in zip(block, cells):
+                day[WEATHER_COLUMNS[label]] = cell
+    order = ["date"] + list(WEATHER_COLUMNS.values())
+    return [{k: day.get(k, "") for k in order} for day in days]
+
+
 def write_csv(path, rows):
     """Write rows as comma-delimited UTF-8 (no BOM), header from the first row."""
     os.makedirs(os.path.dirname(path), exist_ok=True)
@@ -251,24 +296,29 @@ def copy_simple(src, dst):
 
 def main():
     ecoli_src = os.path.join(
-        HANDOVER, "Functional Testing",
-        "E. coli Quantification and Risk Classification.csv")
+        HANDOVER, "functional-testing",
+        "e-coli-quantification-and-risk-classification.csv")
     applied = set()
     measurements, summary = tidy_ecoli(ecoli_src)
-    write_csv("data/ecoli-quantification.csv", measurements)
-    write_csv("data/ecoli-summary.csv", summary)
+    write_csv(os.path.join(DERIVED, "ecoli-quantification.csv"), measurements)
+    write_csv(os.path.join(DERIVED, "ecoli-summary.csv"), summary)
+
+    write_csv(os.path.join(DERIVED, "environmental-weather.csv"),
+              tidy_weather(os.path.join(
+                  HANDOVER, "material-testing",
+                  "overall-environmental-resistance-weather-data.csv")))
 
     for src, dst in [
-        ("Functional Testing/Watertightness Testing.csv",
-         "data/watertightness.csv"),
-        ("Material Testing/Heat Resistance Testing.csv",
-         "data/heat-resistance.csv"),
-        ("Material Testing/UV Resistance Testing.csv",
-         "data/uv-resistance.csv"),
-        ("Material Testing/Overall Environmental Resistance Testing- "
-         "Structural Testing.csv", "data/environmental-exposure.csv"),
-        ("Material Testing/Mechanical Fatigue Testing(Funnel+Syringe).csv",
-         "data/mechanical-fatigue.csv"),
+        ("functional-testing/watertightness-testing.csv",
+         os.path.join(DERIVED, "watertightness.csv")),
+        ("material-testing/heat-resistance-testing.csv",
+         os.path.join(DERIVED, "heat-resistance.csv")),
+        ("material-testing/uv-resistance-testing.csv",
+         os.path.join(DERIVED, "uv-resistance.csv")),
+        ("material-testing/overall-environmental-resistance-structural-testing.csv",
+         os.path.join(DERIVED, "environmental-exposure.csv")),
+        ("material-testing/mechanical-fatigue-testing-funnel-syringe.csv",
+         os.path.join(DERIVED, "mechanical-fatigue.csv")),
     ]:
         applied |= copy_simple(os.path.join(HANDOVER, src), dst)
 
