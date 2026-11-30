@@ -1,7 +1,11 @@
 """WHO drinking-water microbial risk classification.
 
-Bands follow WHO (2024), Guidelines for drinking-water quality: small water
-supplies. Samples with no visible colonies are recorded as 0.5 CFU/100 mL.
+Bands follow the E. coli bands that WHO (2024), Guidelines for drinking-water
+quality: small water supplies, Fig. 5.2, uses to grade small water supplies:
+<1, 1-10, 11-100 and >100 CFU/100 mL. WHO's risk labels combine these bands
+with a sanitary inspection score; only the E. coli bands are used here, and
+the top band has no upper limit. Samples with no visible colonies are
+recorded as 0.5 CFU/100 mL.
 
 The 5 % rule: a geometric mean lying within 5 % of a band boundary may be
 classified into either adjacent band. Applied when comparing a 3D-printed
@@ -11,7 +15,7 @@ matches into the published 15/16.
 import math
 
 # WHO states the bands with integer gaps: "<1", "1-10", "11-100",
-# "101-1000". They are implemented here as half-open intervals cutting at
+# ">100". They are implemented here as half-open intervals cutting at
 # the round numbers 1, 10 and 100, so classify(10.0) is "high risk".
 # This is deliberate and load-bearing: it is what makes the published
 # raw 12/16 and accepted 15/16 counts reproduce. Moving the cuts to 11
@@ -21,7 +25,7 @@ BANDS = [
     ("low risk", 0.0, 1.0),
     ("intermediate risk", 1.0, 10.0),
     ("high risk", 10.0, 100.0),
-    ("very high risk", 100.0, 1000.0),
+    ("very high risk", 100.0, math.inf),
 ]
 
 THRESHOLDS = [1.0, 10.0, 100.0]
@@ -34,8 +38,6 @@ def classify(cfu):
     for name, lo, hi in BANDS:
         if lo <= cfu < hi:
             return name
-    if cfu >= BANDS[-1][2]:
-        return BANDS[-1][0]
     raise ValueError(f"cfu must be non-negative, got {cfu}")
 
 

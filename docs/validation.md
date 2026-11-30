@@ -21,19 +21,25 @@ The protocol is transcribed in full in [`operation.md`](operation.md).
 
 ## WHO risk bands
 
-Each manifold/site geometric mean is classified into a WHO drinking-water
-risk band: **low risk** (< 1 CFU/100 mL), **intermediate risk** (1–10
-CFU/100 mL), **high risk** (11–100 CFU/100 mL), **very high risk** (101–1000
-CFU/100 mL). By convention, samples with no visible colonies are recorded
+Each manifold/site geometric mean is classified into one of four risk
+bands based on the *E. coli* bands that WHO uses to grade small water
+supplies (WHO 2024, *Guidelines for drinking-water quality: small water
+supplies*, Fig. 5.2): **low risk** (< 1 CFU/100 mL), **intermediate risk**
+(1–10 CFU/100 mL), **high risk** (11–100 CFU/100 mL) and **very high risk**
+(> 100 CFU/100 mL). In WHO's figure, the risk labels are cells of a matrix
+that combines these *E. coli* bands with a sanitary inspection score. This
+analysis uses the *E. coli* bands only. WHO mentions >100–1000 and >1000
+CFU/100 mL only as optional extra categories, so the top band here has no
+upper limit. By convention, samples with no visible colonies are recorded
 as 0.5 CFU/100 mL instead of zero.
 
 The classifier ([`../tools/risk.py`](../tools/risk.py)) implements these
 bands as half-open intervals that cut exactly at 1, 10 and 100. For
 example, a geometric mean of exactly 10.0 CFU/100 mL classifies as "high
-risk" and not "intermediate", even though WHO states that the high band
-starts at 11. This choice is deliberate, because it reproduces the
-published counts below. The classifier documents the choice in its own
-code so that nobody silently "corrects" it back to the literal wording.
+risk" and not "intermediate", even though WHO's high band starts at 11.
+This choice is deliberate, because it reproduces the published counts
+below. The classifier documents the choice in its own code so that nobody
+silently "corrects" it back to the literal wording.
 
 ## The 5 % boundary-tolerance rule
 
