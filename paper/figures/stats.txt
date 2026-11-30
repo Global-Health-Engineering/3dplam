@@ -1,0 +1,11 @@
+ft1 samples 1-7: n=7, mean log10 diff -0.279 (95% CI -0.741 to 0.183); GM ratio 0.53 (0.18-1.52); negative 6/7; Wilcoxon exact p=0.0469
+ft1 samples 1-6: n=6, mean log10 diff -0.093 (95% CI -0.198 to 0.011); GM ratio 0.81 (0.63-1.03); negative 5/6; Wilcoxon exact p=0.0938
+ft1 samples 1-4,6: n=5, mean log10 diff -0.068 (95% CI -0.176 to 0.040); GM ratio 0.86 (0.67-1.10); negative 4/5; Wilcoxon exact p=0.1875
+ft1 Spearman rho (8 samples) 0.76, p=0.0280
+ft2 samples 1-7: n=7, mean log10 diff -0.266 (95% CI -0.447 to -0.084); GM ratio 0.54 (0.36-0.82); negative 7/7; Wilcoxon exact p=0.0156
+ft2 samples 1-6: n=6, mean log10 diff -0.212 (95% CI -0.369 to -0.056); GM ratio 0.61 (0.43-0.88); negative 6/6; Wilcoxon exact p=0.0312
+ft2 samples 1-4,6: n=5, mean log10 diff -0.193 (95% CI -0.390 to 0.004); GM ratio 0.64 (0.41-1.01); negative 5/5; Wilcoxon exact p=0.0625
+ft2 Spearman rho (8 samples) 0.98, p=0.0000
+ft1 within-sample SD of log10 counts, samples 1-7: median 0.08, range 0.03-0.76
+ft2 within-sample SD of log10 counts, samples 1-7: median 0.17, range 0.04-0.33
+ft3 within-sample SD of log10 counts, samples 1-7: median 0.10, range 0.05-0.45

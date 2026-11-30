@@ -72,6 +72,7 @@ data/                  CC BY 4.0: functional and material test data
 ├── derived/           Tidy CSVs generated from raw/ by tools/tidy_data.py
 └── metadata/          Codebook describing every derived CSV
 tools/                 Scripts that regenerate every figure and gate CI
+paper/                 Figures, graphical abstract and statistics of the journal article
 site/                  This repository's GitHub Pages site (Astro)
 CITATION.cff           Machine-readable citation metadata
 ```
