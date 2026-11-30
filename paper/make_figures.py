@@ -39,7 +39,6 @@ plt.style.use(os.path.join(HERE, "jced.mplstyle"))
 # width it takes on the page.
 plt.rcParams["savefig.bbox"] = "standard"
 COL = {"ft1": "#0072B2", "ft2": "#D55E00", "ft3": "#009E73"}
-MARK = {"ft1": "o", "ft2": "s", "ft3": "^"}
 LAB = {
     "ft1": "rPET manifold (commercial funnel)",
     "ft2": "ABS manifold (printed funnel)",
@@ -54,8 +53,9 @@ MUTED = "#666666"
 THRESH = [1.0, 10.0, 100.0]
 BANDS = [("Low", 0.3, 1), ("Intermediate", 1, 10), ("High", 10, 100), ("Very high", 100, 300)]
 ECOLI = r"\textit{E.~coli} (CFU/100 mL)"
-# Agreement plots (Figure 6 and the graphical abstract): circles only, a bit
-# larger and partly transparent, so overlapping points stay visible.
+# Data plots (Figures 5 and 6, graphical abstract): circles only, a bit larger
+# and partly transparent, so overlapping points stay visible. The bars in
+# Figure 5(b) share the transparency.
 AGREE_SIZE = 40
 AGREE_ALPHA = 0.75
 
@@ -141,11 +141,11 @@ def fig_counts(raw):
             for j, v in enumerate(raw[(m, s)]):
                 xs.append(s + off[m] + (j - 1) * 0.05)
                 ys.append(v)
-        a.scatter(xs, ys, s=18, marker=MARK[m], color=COL[m], edgecolors=INK,
-                  linewidths=0.4, label=LAB[m], zorder=3)
+        a.scatter(xs, ys, s=AGREE_SIZE, marker="o", color=COL[m], alpha=AGREE_ALPHA,
+                  edgecolors=INK, linewidths=0.4, label=LAB[m], zorder=3)
         g = [gm(raw[(m, s)]) for s in sites]
         b.bar([s + off[m] for s in sites], [v - 0.3 for v in g], bottom=0.3, width=0.23,
-              color=COL[m], edgecolor=INK, linewidth=0.4, label=LAB[m], zorder=3)
+              color=COL[m], alpha=AGREE_ALPHA, edgecolor=INK, linewidth=0.4, label=LAB[m], zorder=3)
     panel_label(a, "(a)")
     panel_label(b, "(b)")
     sample_axis(b, 8)
@@ -329,7 +329,7 @@ def graphical_abstract(raw):
     p.imshow(np.asarray(im))
     p.set_axis_off()
     p.set_title(r"\textbf{3D-printed manifold, about US\$1.30 of filament}", fontsize=SMALL)
-    agreement_scatter(a, raw)
+    agreement_scatter(a, raw, label_numbers=False)
     a.set_title(r"\textbf{Agreement with a stainless-steel manifold}", fontsize=SMALL)
     fig.legend(*a.get_legend_handles_labels(), loc="outside lower center", ncol=2,
                frameon=True, fancybox=False, framealpha=1, edgecolor=INK)
