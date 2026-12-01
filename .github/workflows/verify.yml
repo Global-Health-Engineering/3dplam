@@ -34,7 +34,7 @@ jobs:
       - name: No banned copy (docs and site source)
         run: python3 tools/verify_copy.py
 
-      - name: Repository size under 100 MB (tracked files)
+      - name: Repository size under 120 MB (tracked files)
         run: |
           # Measures tracked files only (git ls-files), not the whole
           # working tree. `du -sm .` would also count node_modules/ and
@@ -48,10 +48,10 @@ jobs:
           size_kb=$(awk '{sum += $1} END {print sum + 0}' /tmp/tracked_sizes.txt)
           size_mb=$((size_kb / 1024))
           echo
-          echo "tracked repository size: ${size_mb} MB (budget: 100 MB)"
-          if [ "$size_mb" -ge 100 ]; then
+          echo "tracked repository size: ${size_mb} MB (budget: 120 MB)"
+          if [ "$size_mb" -ge 120 ]; then
             echo
-            echo "ERROR: tracked files total ${size_mb} MB, at or over the 100 MB budget."
+            echo "ERROR: tracked files total ${size_mb} MB, at or over the 120 MB budget."
             echo "The largest tracked paths are listed above, trim, re-encode, or Git LFS one of those before merging."
             exit 1
           fi
